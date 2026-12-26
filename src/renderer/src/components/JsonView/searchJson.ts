@@ -211,7 +211,7 @@ function getUnwindChildArrayContext(
 function getValueBySearchPath(root: unknown, path: string): unknown {
   if (!path) return root
   let current = root as any
-  const pattern = /\.([^\.\[]+)|\[(\d+)\]/g
+  const pattern = /\.([^.[]+)|\[(\d+)\]/g
   for (const match of path.matchAll(pattern)) {
     if (current === null || current === undefined) return undefined
     const key = match[1] ?? match[2]

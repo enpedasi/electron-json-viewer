@@ -1,7 +1,7 @@
 export function parsePath(path: string): (string | number)[] {
   if (!path) return []
   const segments: (string | number)[] = []
-  const regex = /\.([^\.\[]+)|\[(\d+)\]/g
+  const regex = /\.([^.[]+)|\[(\d+)\]/g
   let match
   while ((match = regex.exec(path)) !== null) {
     if (match[1] !== undefined) {
@@ -65,7 +65,8 @@ function deleteRecursive(obj: any, segments: (string | number)[], index: number)
       return arr
     }
     if (obj != null && typeof obj === 'object') {
-      const { [seg]: _, ...rest } = obj
+      const rest = { ...obj }
+      delete rest[seg]
       return rest
     }
     return obj

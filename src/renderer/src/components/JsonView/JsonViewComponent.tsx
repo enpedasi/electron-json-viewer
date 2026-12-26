@@ -8,7 +8,6 @@ import {
   ColumnProjectionState,
   ProjectionColumn,
   hasAnyActiveColumnProjection,
-  collectArrayLeafColumns,
   applyColumnProjectionsToData
 } from '../Cell/columnProjection'
 import { Translator } from '../../i18n'

@@ -5,8 +5,6 @@ import JsonViewComponent from './components/JsonView/JsonViewComponent'
 import { v4 as uuidv4 } from 'uuid'
 import {
   setValueByPath,
-  deleteByPath,
-  addPropertyByPath,
   addArrayItemByPath,
   renameKeyByPath,
   applyOperation,
